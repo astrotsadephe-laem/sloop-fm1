@@ -1,0 +1,27 @@
+name: Build FM-1 Sloop Firmware
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Inspect build instructions
+        run: |
+          ls -la
+          test -f BUILDING.md && cat BUILDING.md || true
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: fm1-sloop-artifacts
+          if-no-files-found: ignore
+          path: |
+            **/*.fwsc
+            **/*.bin
+            **/*.uf2
