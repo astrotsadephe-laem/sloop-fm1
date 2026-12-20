@@ -19,6 +19,11 @@ jobs:
       - name: Install Python Pillow
         run: pip3 install Pillow
 
+      - name: Get toolchain
+        run: |
+          chmod +x tools/get_toolchain.sh
+          ./tools/get_toolchain.sh
+
       - name: Build firmware
         run: |
           chmod +x build.sh
