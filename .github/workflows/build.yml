@@ -21,9 +21,10 @@ jobs:
           chmod +x tools/get_toolchain.sh
           ./tools/get_toolchain.sh
 
-      - name: Get JieLi AC79 SDK
+      -       - name: Check SDK instructions
         run: |
-          git clone --depth 1 https://github.com/Jieli-Tech/fw-AC79_AIoT_SDK.git "$HOME/fw-AC79_AIoT_SDK"
+          ls -la tools
+          grep -i -n -C 5 "AC79\|SDK\|fw-AC79" BUILDING.md || true
 
       - name: Build firmware
         run: |
