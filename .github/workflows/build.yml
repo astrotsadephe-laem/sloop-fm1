@@ -13,7 +13,30 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Check SDK instructions
+      - name: Install Python Pillow
+        run: pip3 install Pillow
+
+      - name: Get toolchain
         run: |
-          ls -la tools
-          grep -i -n -C 5 "AC79\|SDK\|fw-AC79" BUILDING.md || true
+          chmod +x tools/get_toolchain.sh
+          ./tools/get_toolchain.sh
+
+      - name: Get JieLi AC79 SDK
+        run: |
+          git clone --depth 1 --branch AC79NN_SDK_V1.2.1_2023-12-13 \
+            https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git "$HOME/fw-AC79_AIoT_SDK"
+
+      - name: Build firmware
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: fm1-sloop-artifacts
+          if-no-files-found: ignore
+          path: |
+            build/*.fwsc
+            build/felucca.bin
+            build/loader/ota.bin
