@@ -16,7 +16,9 @@ jobs:
         with:
           submodules: recursive
 
-      # À ajouter avant le build : téléchargement/décompression de la toolchain JieLi et du SDK AC79
+      - name: Install Python Pillow
+        run: pip3 install Pillow
+
       - name: Build firmware
         run: |
           chmod +x build.sh
