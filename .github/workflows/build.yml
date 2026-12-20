@@ -8,20 +8,26 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      JIELI_TOOLCHAIN: ${{ github.workspace }}/toolchain
+      AC79_SDK: ${{ github.workspace }}/fw-AC79_AIoT_SDK
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
-      - name: Inspect build instructions
+
+      # À ajouter avant le build : téléchargement/décompression de la toolchain JieLi et du SDK AC79
+      - name: Build firmware
         run: |
-          ls -la
-          test -f BUILDING.md && cat BUILDING.md || true
+          chmod +x build.sh
+          ./build.sh
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: fm1-sloop-artifacts
           if-no-files-found: ignore
           path: |
-            **/*.fwsc
-            **/*.bin
-            **/*.uf2
+            build/*.fwsc
+            build/felucca.bin
+            build/loader/ota.bin
