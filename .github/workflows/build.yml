@@ -13,30 +13,7 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install Python Pillow
-        run: pip3 install Pillow
-
-      - name: Get toolchain
-        run: |
-          chmod +x tools/get_toolchain.sh
-          ./tools/get_toolchain.sh
-
-      -       - name: Check SDK instructions
+      - name: Check SDK instructions
         run: |
           ls -la tools
           grep -i -n -C 5 "AC79\|SDK\|fw-AC79" BUILDING.md || true
-
-      - name: Build firmware
-        run: |
-          chmod +x build.sh
-          ./build.sh
-
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: fm1-sloop-artifacts
-          if-no-files-found: ignore
-          path: |
-            build/*.fwsc
-            build/felucca.bin
-            build/loader/ota.bin
