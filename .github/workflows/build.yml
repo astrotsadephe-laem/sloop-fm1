@@ -8,9 +8,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      JIELI_TOOLCHAIN: ${{ github.workspace }}/toolchain
-      AC79_SDK: ${{ github.workspace }}/fw-AC79_AIoT_SDK
     steps:
       - uses: actions/checkout@v4
         with:
